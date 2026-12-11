@@ -1,0 +1,331 @@
+/* ---------- Tokens ---------- */
+:root {
+  --night: #241230;
+  --night-2: #3a1c4a;
+  --glow: #ffcf6b;
+  --flame: #ff9f45;
+  --rose: #ff8fab;
+  --raspberry: #c2325f;
+  --blush: #ffe3e8;
+  --ink: #4a1d3a;
+  --lilac: #d9c2f5;
+  --cream: #fff1ea;
+
+  --bg: var(--night);
+  --fg: var(--cream);
+  color-scheme: dark light;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Caveat", "Segoe Script", cursive;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  transition: background 1.8s ease, color 1.8s ease;
+}
+
+body.lit { --bg: var(--blush); --fg: var(--ink); }
+
+::selection { background: var(--rose); color: var(--night); }
+body.lit ::selection { background: var(--raspberry); color: var(--blush); }
+
+button { font: inherit; color: inherit; }
+
+/* ---------- Stage (always centered, never overflows) ---------- */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  overflow: hidden;
+}
+
+/* soft stars in the dark room */
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff8 50%, transparent 52%),
+    radial-gradient(1px 1px at 28% 72%, #fff7 50%, transparent 52%),
+    radial-gradient(2px 2px at 82% 14%, #ffe9b8aa 50%, transparent 52%),
+    radial-gradient(1px 1px at 70% 62%, #fff7 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 90% 84%, #fff8 50%, transparent 52%),
+    radial-gradient(1px 1px at 8% 88%, #fff6 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 48% 8%, #fff8 50%, transparent 52%),
+    radial-gradient(1px 1px at 56% 90%, #fff6 50%, transparent 52%);
+  animation: twinkle 5s ease-in-out infinite alternate;
+  transition: opacity 1.4s ease;
+}
+body.lit .stars { opacity: 0; animation: none; }
+@keyframes twinkle { from { opacity: .55; } to { opacity: 1; } }
+
+/* warm glow behind the candle */
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(120vw, 820px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -52%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 207, 107, .36), rgba(255, 159, 69, .12) 40%, transparent 68%);
+  pointer-events: none;
+  animation: breathe 3.2s ease-in-out infinite;
+  transition: opacity 1.2s ease;
+}
+body.lit .halo { opacity: 0; animation: none; }
+@keyframes breathe {
+  50% { transform: translate(-50%, -52%) scale(1.07); opacity: .85; }
+}
+
+/* ---------- Intro: candle ---------- */
+.intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 4vh, 32px);
+  text-align: center;
+  max-width: 100%;
+  transition: opacity .9s ease, transform .9s ease;
+}
+body.lit .intro { opacity: 0; transform: translateY(14px); pointer-events: none; visibility: hidden; transition: opacity .9s ease .5s, transform .9s ease .5s, visibility 0s 1.4s; }
+
+.hint {
+  margin: 0;
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  line-height: 1.2;
+  color: var(--lilac);
+}
+
+.candle {
+  position: relative;
+  width: clamp(130px, 38vmin, 190px);
+  padding: 10px;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.candle::after { /* gentle "tap me" ring */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--glow);
+  opacity: 0;
+  animation: ring 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.candle.out::after { animation: none; }
+@keyframes ring {
+  0% { transform: scale(.7); opacity: .55; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+.candle:focus-visible { outline: 3px solid var(--glow); outline-offset: 4px; }
+.candle:active .cake { transform: scale(.97); }
+
+.cake { display: block; width: 100%; height: auto; overflow: visible; transition: transform .2s ease; }
+
+.flame { transform-origin: 75px 62px; animation: flicker 1.1s ease-in-out infinite alternate; transition: opacity .35s ease; }
+@keyframes flicker {
+  0% { transform: scale(1, 1) rotate(-3deg); }
+  100% { transform: scale(.92, 1.08) rotate(3deg); }
+}
+.out .flame { opacity: 0; animation: none; }
+
+.smoke { opacity: 0; }
+.out .smoke { animation: rise 2s ease-out; }
+@keyframes rise {
+  0% { opacity: .7; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+
+/* ---------- Card: the birthday message ---------- */
+.card {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;               /* margin:auto on the child keeps it centered AND scrollable */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.6s ease 1s, visibility 0s 2.6s;
+}
+body.lit .card { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 1.6s ease 1s, visibility 0s 0s; }
+
+.card-inner {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.card-main {
+  flex: 1 0 auto;              /* fills the screen, keeps the message centered */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+h1 .line { display: block; }
+h1 .line:first-child { font-size: clamp(2.2rem, 10.5vw, 4.6rem); }
+h1 .name {
+  font-size: clamp(3.4rem, 17vw, 7.5rem);
+  color: var(--raspberry);
+  margin-top: .04em;
+}
+
+.heart {
+  margin: .5em 0 0;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  color: var(--raspberry);
+  animation: beat 1.8s ease-in-out infinite;
+}
+@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+.note {
+  margin: 1.2em auto 0;
+  max-width: 21em;
+  font-size: clamp(1.45rem, 5.2vw, 2rem);
+  line-height: 1.35;
+}
+.note span { display: block; opacity: 0; }
+body.lit .note span { animation: fade-in 1.6s ease forwards; }
+body.lit .note span:nth-child(1) { animation-delay: 2.4s; }
+body.lit .note span:nth-child(2) { animation-delay: 3.8s; }
+@keyframes fade-in { to { opacity: 1; } }
+
+.again {
+  margin-top: clamp(22px, 5vh, 40px);
+  padding: 10px 22px;
+  min-height: 44px;           /* comfortable touch target */
+  font-size: 1.35rem;
+  background: transparent;
+  border: 2px solid var(--raspberry);
+  border-radius: 999px;
+  color: var(--raspberry);
+  cursor: pointer;
+  opacity: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background .2s ease, color .2s ease;
+}
+body.lit .again { animation: fade-in 1.2s ease 5.4s forwards; }
+.again:hover { background: var(--raspberry); color: var(--blush); }
+.again:focus-visible { outline: 3px solid var(--raspberry); outline-offset: 3px; }
+
+/* ---------- Signature (centered, sits at the bottom of the card) ---------- */
+.signature {
+  flex: 0 0 auto;
+  margin: clamp(16px, 3vh, 28px) 0 0;
+  padding-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0;
+  user-select: none;
+}
+.signature .with { font-size: clamp(1.25rem, 4.2vw, 1.7rem); }
+.signature .sig {
+  font-family: "Mrs Saint Delafield", "Segoe Script", "Snell Roundhand", cursive;
+  font-size: clamp(3.2rem, 14vw, 5rem);
+  line-height: 1.1;
+  color: var(--raspberry);
+  white-space: nowrap;
+}
+body.lit .signature { animation: fade-in 1.6s ease 5.6s forwards; }
+
+/* ---------- Petals canvas ---------- */
+#petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ---------- Short / landscape screens ---------- */
+@media (max-height: 520px) {
+  .candle { width: clamp(90px, 30vmin, 130px); }
+  .hint { font-size: 1.4rem; }
+  h1 .line:first-child { font-size: clamp(1.6rem, 6vw, 2.6rem); }
+  h1 .name { font-size: clamp(2.4rem, 10vw, 4rem); }
+  .note { font-size: 1.3rem; margin-top: .6em; }
+  .heart { margin-top: .3em; }
+  .signature { margin-top: 10px; }
+  .signature .with { font-size: 1.1rem; }
+  .signature .sig { font-size: 2.8rem; }
+}
+
+/* ---------- Laptops and large screens ---------- */
+@media (min-width: 900px) and (min-height: 600px) {
+  .card-inner { max-width: 46rem; }
+  h1 .line:first-child { font-size: clamp(3rem, 5.4vw, 5rem); }
+  h1 .name { font-size: clamp(5rem, 9vw, 8.5rem); }
+  .note { font-size: clamp(1.9rem, 2.4vw, 2.4rem); max-width: 22em; }
+  .heart { font-size: 2.2rem; }
+  .signature .with { font-size: 1.8rem; }
+  .signature .sig { font-size: clamp(4rem, 5.5vw, 5.6rem); }
+  .again { font-size: 1.5rem; padding: 12px 28px; }
+}
+
+/* ---------- Very narrow phones ---------- */
+@media (max-width: 340px) {
+  .hint { font-size: 1.35rem; }
+  .note { font-size: 1.3rem; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  body, .card, .intro { transition-duration: .01s !important; transition-delay: 0s !important; }
+  body.lit .signature, .note span, .again { opacity: 1; }
+}
