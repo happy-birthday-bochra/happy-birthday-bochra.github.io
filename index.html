@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Happy Birthday Bochra</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241230">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Caveat:wght@500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="halo" aria-hidden="true"></div>
+
+    <section class="intro" id="intro">
+      <p class="hint">Make a wish, then tap the candle.</p>
+      <button class="candle" id="candle" type="button" aria-label="Blow out the candle">
+        <svg class="cake" viewBox="0 0 150 150" aria-hidden="true">
+          <g class="smoke"><path d="M75 52c-8-8 8-14 0-24" fill="none" stroke="#d9c2f5" stroke-width="3" stroke-linecap="round"/></g>
+          <g class="flame">
+            <path d="M75 26c12 14 14 26 0 38-14-12-12-24 0-38z" fill="#ff9f45"/>
+            <path d="M75 40c6 8 7 15 0 22-7-7-6-14 0-22z" fill="#ffe08a"/>
+          </g>
+          <rect x="71" y="62" width="8" height="34" rx="3" fill="#ffe3e8"/>
+          <rect x="20" y="96" width="110" height="44" rx="12" fill="#ff8fab"/>
+          <path d="M20 108c11 9 18-5 28 4s18-6 27 3 18-6 28 3 17-4 27 2v-20H20z" fill="#fff1ea"/>
+        </svg>
+      </button>
+    </section>
+
+    <section class="card" id="card" aria-live="polite">
+      <div class="card-inner">
+        <div class="card-main">
+          <h1>
+            <span class="line">Happy Birthday</span>
+            <span class="line name">Bochra</span>
+          </h1>
+          <p class="heart" aria-hidden="true">&#9829;</p>
+          <p class="note">
+            <span>I hope today is gentle and full of laughter,</span>
+            <span>and that you feel as loved as you make others feel.</span>
+          </p>
+          <button class="again" id="again" type="button">Light the candle again</button>
+        </div>
+
+        <p class="signature">
+          <span class="with">With love,</span>
+          <span class="sig">Raed Brini</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
